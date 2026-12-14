@@ -1,7 +1,7 @@
 <?php
 /*
 SimpleAuth is licensed under the Apache License 2.0 license
-https://github.com/TRP-Solutions/simple-auth/blob/master/LICENSE
+https://github.com/trp-solutions/simple-auth/blob/main/LICENSE
 */
 declare(strict_types=1);
 require_once('include.php');
@@ -30,7 +30,7 @@ $form->el('label')->te('Repeat Password');
 $form->el('input',['name'=>'password_confirm','required','type'=>'password']);
 $form->el('br');
 if(!empty($_GET['qr'])){
-    $form->el('input',['name'=>'qr', 'type'=>'text', 'hidden', 'value'=>$_GET['qr']]);
+	$form->el('input',['name'=>'qr', 'type'=>'text', 'hidden', 'value'=>$_GET['qr']]);
 }
 
 

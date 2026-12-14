@@ -1,11 +1,11 @@
 <?php
 /*
 SimpleAuth is licensed under the Apache License 2.0 license
-https://github.com/TRP-Solutions/simple-auth/blob/master/LICENSE
+https://github.com/trp-solutions/simple-auth/blob/main/LICENSE
 */
 declare(strict_types=1);
 
-function design($title) {
+function design($title) : \TRP\HealDocument\Element {
 	global $doc;
 	$doc = new \TRP\HealDocument\HealDocument();
 	
@@ -24,7 +24,7 @@ function design($title) {
 	return $body;
 }
 
-function design_echo() {
+function design_echo() : void {
 	global $doc;
 	echo $doc;
 }

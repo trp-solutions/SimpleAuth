@@ -1,5 +1,8 @@
 <?php
-
+/*
+SimpleAuth is licensed under the Apache License 2.0 license
+https://github.com/trp-solutions/simple-auth/blob/main/LICENSE
+*/
 declare(strict_types=1);
 require_once('include.php');
 
@@ -11,17 +14,17 @@ $form->el('input',['name'=>'username','required','hidden','value'=>empty($_GET['
 
 $form->el('label')->te('2FA code');
 $form->el('input', [
-    'required',
-    'name' => 'totp',
-    'inputmode' => 'numeric',
-    'pattern' => '[0-9]{6}',
-    'maxlength' => '6',
+	'required',
+	'name' => 'totp',
+	'inputmode' => 'numeric',
+	'pattern' => '[0-9]{6}',
+	'maxlength' => '6',
 ]);
 $form->el('br');
 
 if(isset($_GET['error'])) {
-    $form->el('pre',['style'=>'color:red;'])->te($_GET['error']);
-    $form->el('br');
+	$form->el('pre',['style'=>'color:red;'])->te($_GET['error']);
+	$form->el('br');
 }
 
 $form->el('button',['type'=>'submit'])->te('Login');

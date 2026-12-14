@@ -1,7 +1,7 @@
 <?php
 /*
 SimpleAuth is licensed under the Apache License 2.0 license
-https://github.com/TRP-Solutions/simple-auth/blob/master/LICENSE
+https://github.com/trp-solutions/simple-auth/blob/main/LICENSE
 */
 declare(strict_types=1);
 require_once('include.php');
@@ -28,13 +28,13 @@ else {
 	$body->el('a',['href'=>'disable.script.php'])->te('Disable and Logout');
 	$body->el('br');
 	$body->el('a',['href'=>'logout.script.php'])->te('Logout');
-    $body->el('br');
+	$body->el('br');
 
-    if(\TRP\SimpleAuth\Session::has_tfa()) {
-        $body->el('a',['href'=>'disable_tfa.script.php'])->te('Disable two factor authentication');
-    }else {
-        $body->el('a',['href'=>'enable_tfa.script.php'])->te('Enable two factor authentication');
-    }
+	if(\TRP\SimpleAuth\Session::has_tfa()) {
+		$body->el('a',['href'=>'disable_tfa.script.php'])->te('Disable two factor authentication');
+	}else {
+		$body->el('a',['href'=>'enable_tfa.script.php'])->te('Enable two factor authentication');
+	}
 }
 
 $ul = $body->el('ul');
