@@ -119,7 +119,7 @@ Class Management {
 			throw new \Exception('PASSWORD_OLD_NOMATCH');
 		}
 
-		if($repeat_password && $this->password !== $repeat_password){
+		if($repeat_password && $password !== $repeat_password){
 			throw new \Exception('PASSWORD_NOMATCH');
 		}
 

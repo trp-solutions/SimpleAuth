@@ -23,4 +23,4 @@ $form->el('input',[
 	'value'=>empty($_GET['qr']) ? '' : $_GET['qr']
 ]);
 
-$form->el('button',['type'=>'submit'])->te('Færdigør');
+$form->el('button',['type'=>'submit'])->te('Finish');

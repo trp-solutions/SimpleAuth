@@ -14,7 +14,7 @@ try {
 		throw new \Exception('PASSWORD_NOMATCH');
 	}
 	$user_id = \TRP\SimpleAuth\Session::confirm_verify($_POST['confirmation']);
-	new \TRP\SimpleAuth\Management($user_id)->set_password($_POST['password']);
+	(new \TRP\SimpleAuth\Management($user_id))->set_password($_POST['password']);
 
 	if(!empty($_POST['qr'])){
 		header('location:qr.php?qr='.urlencode($_POST['qr']));
