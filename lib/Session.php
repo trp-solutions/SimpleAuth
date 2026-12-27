@@ -12,8 +12,8 @@ Class Session {
 	private static array $access = [];
 	public static bool $has_tfa = false;
 	public static function login(string $username, string $password, bool $auto_login) : bool {
-		if (!$username) { throw new \Exception('USERNAME_NOTSET'); }
-		if (!$password) { throw new \Exception('PASSWORD_NOTSET'); }
+		if (!$username) { throw new SimpleAuthException('USERNAME_NOTSET'); }
+		if (!$password) { throw new SimpleAuthException('PASSWORD_NOTSET'); }
 
 		$username = trim(Config::$db_conn->real_escape_string($username));
 		$table = Config::$db_pfix . 'user';
@@ -21,16 +21,16 @@ Class Session {
 		$sql = "SELECT `id`,`password`,`tfa_status` FROM `$table` WHERE `username`='$username'";
 		$query = Config::$db_conn->query($sql);
 		if ($query->num_rows !== 1) {
-			throw new \Exception('USERNAME_UNKNOWN');
+			throw new SimpleAuthException('USERNAME_UNKNOWN');
 		}
 
 		$rs = $query->fetch_object();
 
 		if (empty($rs->password)) {
-			throw new \Exception('USER_NOT_ACTIVE');
+			throw new SimpleAuthException('USER_NOT_ACTIVE');
 		}
 		if (!password_verify($password, $rs->password)) {
-			throw new \Exception('PASSWORD_WRONG');
+			throw new SimpleAuthException('PASSWORD_WRONG');
 		}
 		if ($rs->tfa_status == 'active') {
 			$user_id  = (int)$rs->id;
@@ -69,11 +69,11 @@ Class Session {
 		$sql = "SELECT `expires` < NOW() as `expired` FROM `$table` WHERE `user_id`='$userId'";
 		$query = Config::$db_conn->query($sql);
 		if ($query->num_rows !== 1 || $query->fetch_object()->expired) {
-			throw new \Exception('TFA_NOT_REQUESTED');
+			throw new SimpleAuthException('TFA_NOT_REQUESTED');
 		}
 
 		if(!TfaService::validate_tfa_code(new Management($userId), $tfa_code)) {
-			throw new \Exception('TFA_INVALID');
+			throw new SimpleAuthException('TFA_INVALID');
 		}
 
 		$sql = "DELETE FROM `$table` WHERE `user_id`='$userId'";
@@ -179,7 +179,7 @@ Class Session {
 		$sql = "SELECT `username` FROM `$table` WHERE `id`='$user_id'";
 		$query = Config::$db_conn->query($sql);
 		if($query->num_rows!=1){
-			throw new \Exception('INVALID_USERID');
+			throw new SimpleAuthException('INVALID_USERID');
 		}
 		$rs = $query->fetch_object();
 
@@ -197,11 +197,11 @@ Class Session {
 	public static function confirm_verify(string $confirmation) : int {
 		$str = base64_decode($confirmation);
 		if($str===false){
-			throw new \Exception('CONFIRMATION_INVALID');
+			throw new SimpleAuthException('CONFIRMATION_INVALID');
 		}
 		$array = explode(':',$str);
 		if(sizeof($array)!==2){
-			throw new \Exception('CONFIRMATION_INVALID');
+			throw new SimpleAuthException('CONFIRMATION_INVALID');
 		}
 		list($username,$token) = $array;
 
@@ -210,16 +210,16 @@ Class Session {
 		$sql = "SELECT `id`,`confirmation` FROM `$table` WHERE `username`='$sql_username'";
 		$query = Config::$db_conn->query($sql);
 		if($query->num_rows!=1){
-			throw new \Exception('USERNAME_UNKNOWN');
+			throw new SimpleAuthException('USERNAME_UNKNOWN');
 		}
 
 		$rs = $query->fetch_object();
 		$user_id = (int)$rs->id;
 		if(empty($rs->confirmation)){
-			throw new \Exception('ALREADY_CONFIRMED');
+			throw new SimpleAuthException('ALREADY_CONFIRMED');
 		}
 		if(!password_verify($token,$rs->confirmation)){
-			throw new \Exception('CONFIRMATION_WRONG');
+			throw new SimpleAuthException('CONFIRMATION_WRONG');
 		}
 
 		$sql = "UPDATE `$table` SET `confirmation`='' WHERE `id`=$user_id";
