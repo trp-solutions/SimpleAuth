@@ -21,7 +21,7 @@ Class Management {
 		$sql = "SELECT `username`,`password`,`confirmation`,`tfa_secret`,`tfa_status` FROM `$table` WHERE `id`='$this->id'";
 		$query = Config::$db_conn->query($sql);
 		if($query->num_rows!=1){
-			throw new \Exception('USER_NOT_FOUND');
+			throw new SimpleAuthException('USER_NOT_FOUND');
 		}
 		while($rs = $query->fetch_object()){
 			$this->username = $rs->username;
@@ -48,7 +48,7 @@ Class Management {
 
 	public static function create(string $username) : int {
 		if(!$username){
-			throw new \Exception('USERNAME_NOTSET');
+			throw new SimpleAuthException('USERNAME_NOTSET');
 		}
 
 		$username = trim(Config::$db_conn->real_escape_string($username));
@@ -56,7 +56,7 @@ Class Management {
 		$sql = "SELECT `id` FROM `$table` WHERE `username`='$username'";
 		$query = Config::$db_conn->query($sql);
 		if($query->num_rows==1){
-			throw new \Exception('USERNAME_INUSE');
+			throw new SimpleAuthException('USERNAME_INUSE');
 		}
 
 		$sql = "INSERT INTO `$table` (`username`) VALUES ('$username')";
@@ -116,15 +116,15 @@ Class Management {
 
 	public function update_password(string $password, string $old_password, ?string $repeat_password = null, ?string $repeat_old_password = null) : void {
 		if($repeat_old_password && $old_password !== $repeat_old_password){
-			throw new \Exception('PASSWORD_OLD_NOMATCH');
+			throw new SimpleAuthException('PASSWORD_OLD_NOMATCH');
 		}
 
 		if($repeat_password && $password !== $repeat_password){
-			throw new \Exception('PASSWORD_NOMATCH');
+			throw new SimpleAuthException('PASSWORD_NOMATCH');
 		}
 
 		if(!password_verify($old_password, $this->password)){
-			throw new \Exception('PASSWORD_WRONG');
+			throw new SimpleAuthException('PASSWORD_WRONG');
 		}
 		$password = password_hash($password, PASSWORD_DEFAULT);
 		$this->password = $password;
